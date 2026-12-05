@@ -114,7 +114,7 @@ fn init_logging(cli: &cli::Cli) {
 fn init() {
     // Needs to be initialised so that ureq can use rustls and not be
     // dependendant on openssl. This makes building for musl a lot easier.
-    if rustls::crypto::ring::default_provider().install_default().is_err() {
+    if rustls::crypto::aws_lc_rs::default_provider().install_default().is_err() {
         debug!("A rustls crypto provider is already installed; not overriding it.");
     }
 }

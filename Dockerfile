@@ -6,7 +6,7 @@ COPY . .
 RUN cargo chef prepare --recipe-path recipe.json
 
 FROM chef as builder
-RUN apk add --no-cache musl musl-utils sccache  zstd && \
+RUN apk add --no-cache musl musl-utils sccache zstd cmake perl && \
     rustup target add x86_64-unknown-linux-musl
 COPY --from=planner /app/recipe.json recipe.json
 ENV RUSTC_WRAPPER=/usr/bin/sccache
